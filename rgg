@@ -1,0 +1,3 @@
+#!/bin/sh
+
+sk --ansi -i -c 'rg --color=ansi --ignore-case --line-number --column --no-heading "{}"' --delimiter ':' --nth 1 --preview "~/scripts/preview.sh {}"

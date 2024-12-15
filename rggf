@@ -1,0 +1,3 @@
+#!/bin/sh
+
+sk --ansi -c 'rg --files --color=always {}' --preview 'bat --color=always --theme=GitHub {}'
