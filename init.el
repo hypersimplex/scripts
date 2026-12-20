@@ -9,7 +9,7 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(custom-enabled-themes '(modus-vivendi-tinted))
+ '(custom-enabled-themes '(modus-vivendi))
  '(package-selected-packages
    '(auctex company flycheck haskell-mode lsp-mode lsp-ui rust-mode
 	    rustic yasnippet)))
@@ -18,7 +18,14 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(idle-highlight ((t (:background "cyan" :foreground "black")))))
+ '(idle-highlight ((t (:background "cyan" :foreground "black"))))
+ '(lsp-flycheck-warning-unnecessary-face ((t (:inherit modus-themes-lang-warning :foreground "black"))) t))
+
+;; disable grey foreground for lsp-flycheck-warning-unnecessary-face
+(with-eval-after-load 'lsp-diagnostics
+  (setq lsp-diagnostics-attributes
+	'((unnecessary)
+	  (deprecated :strike-through t))))
 
 (global-display-line-numbers-mode)
 
@@ -55,7 +62,10 @@
 
   ;; comment to disable rustfmt on save
   (setq rustic-format-on-save t)
-  (add-hook 'rustic-mode-hook 'rk/rustic-mode-hook))
+  ;; (add-hook 'rustic-mode-hook 'rk/rustic-mode-hook))
+  (add-hook 'rustic-mode-hook 'rk/rustic-mode-hook)
+  :custom
+  (rustic-analyzer-command '("rustup" "run" "stable" "rust-analyzer")))
 
 (defun rk/rustic-mode-hook ()
   ;; so that run C-c C-c C-r works without having to confirm, but don't try to
@@ -63,8 +73,8 @@
   ;; https://github.com/brotzeit/rustic/issues/253 has been resolved this should
   ;; no longer be necessary.
   (when buffer-file-name
-    (setq-local buffer-save-without-query t))
-  (add-hook 'before-save-hook 'lsp-format-buffer nil t))
+    (setq-local buffer-save-without-query t)))
+  ;; (add-hook 'before-save-hook 'lsp-format-buffer nil t))
 
 (use-package lsp-mode
   :ensure
@@ -149,3 +159,5 @@
 
 ; inline type hints
 (setq lsp-inlay-hint-enable t)
+
+(add-to-list 'warning-suppress-types '(lsp-mode))
